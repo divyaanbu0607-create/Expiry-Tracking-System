@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block breadcrumb %}Dashboard{% endblock %}
+{% block content %}
+<div class="page-heading heading-with-action"><div><span class="eyebrow">YOUR INVENTORY, IN FOCUS</span><h1>Good {{ 'morning' if now_date and now_date.hour < 12 else 'day' }}, {{ current_user.full_name.split()[0] }} <span class="heading-spark">✦</span></h1><p>Here’s what’s happening across your products today.</p></div><a class="button button-primary" href="{{ url_for('products.add_product') }}">＋ Add product</a></div>
+<div class="stat-grid">
+  <article class="stat-card"><div class="stat-top"><span>Total products</span><span class="stat-icon icon-lilac">▤</span></div><strong>{{ counts.total }}</strong><small>Tracked in your inventory</small></article>
+  <article class="stat-card"><div class="stat-top"><span>Active products</span><span class="stat-icon icon-green">✓</span></div><strong>{{ counts.active }}</strong><small>Not yet expired</small></article>
+  <article class="stat-card"><div class="stat-top"><span>Expiring soon</span><span class="stat-icon icon-orange">◷</span></div><strong>{{ counts.expiring }}</strong><small>Within {{ current_user.warning_days }} days</small></article>
+  <article class="stat-card"><div class="stat-top"><span>Expired</span><span class="stat-icon icon-red">!</span></div><strong>{{ counts.expired }}</strong><small>Past the entered expiry date</small></article>
+  <article class="stat-card"><div class="stat-top"><span>Safe</span><span class="stat-icon icon-teal">✳</span></div><strong>{{ counts.safe }}</strong><small>Outside your warning window</small></article>
+</div>
+<div class="dashboard-grid">
+  <section class="panel chart-panel"><div class="panel-heading"><div><h2>Expiry status</h2><p>Current product distribution</p></div><a class="text-link" href="{{ url_for('products.list_products') }}">View products →</a></div><div class="chart-wrap chart-doughnut"><canvas id="statusChart" aria-label="Product expiry status chart"></canvas></div><div class="chart-legend"><span><i class="legend-dot green-dot"></i>Safe <b>{{ counts.safe }}</b></span><span><i class="legend-dot orange-dot"></i>Expiring soon <b>{{ counts.expiring }}</b></span><span><i class="legend-dot red-dot"></i>Expired <b>{{ counts.expired }}</b></span></div></section>
+  <section class="panel chart-panel"><div class="panel-heading"><div><h2>Expiry timeline</h2><p>Products by expiry month, {{ now_date.year if now_date else '' }}</p></div><span class="chart-badge">THIS YEAR</span></div><div class="chart-wrap"><canvas id="monthChart" aria-label="Monthly expiry trend chart"></canvas></div></section>
+</div>
+<div class="dashboard-grid lower-grid">
+  <section class="panel"><div class="panel-heading"><div><h2>Priority products</h2><p>Closest expiry dates in your inventory</p></div><a class="text-link" href="{{ url_for('products.list_products') }}">See all →</a></div>
+    {% if products %}<div class="table-wrap"><table><thead><tr><th>Product</th><th>Expiry date</th><th>Time left</th><th>Status</th></tr></thead><tbody>{% for product in products %}<tr><td><a class="product-cell" href="{{ url_for('products.product_detail', product_id=product.id) }}"><span class="product-avatar">{{ product.name[:1]|upper }}</span><span><b>{{ product.name }}</b><small>{{ product.category }}</small></span></a></td><td>{{ product.expiry_date.strftime('%b %d, %Y') }}</td><td>{% set days = days_for(product) %}{% if days < 0 %}{{ days|abs }} days ago{% else %}{{ days }} days{% endif %}</td><td><span class="status-pill status-{{ status_for(product)|lower|replace(' ', '-') }}">{{ status_for(product) }}</span></td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-state"><span>▤</span><h3>Your inventory starts here</h3><p>Add your first product to see expiry dates, alerts, and reports.</p><a class="button button-primary button-small" href="{{ url_for('products.add_product') }}">Add your first product →</a></div>{% endif %}
+  </section>
+  <section class="panel notification-panel"><div class="panel-heading"><div><h2>Needs attention</h2><p>Product-wise expiry reminders</p></div><span class="notification-count">{{ notifications|length }}</span></div>
+    {% if notifications %}<div class="notification-list">{% for notice in notifications %}<div class="notification-row"><span class="notice-symbol {{ 'notice-red' if notice.kind == 'expired' else 'notice-orange' }}">{{ '!' if notice.kind == 'expired' else '◷' }}</span><div><b>{{ notice.title }}</b><p>{{ notice.message }}</p><a href="{{ url_for('products.product_detail', product_id=notice.product_id) }}">Review product →</a></div></div>{% endfor %}</div>{% else %}<div class="empty-mini"><span>✓</span><b>All clear for now</b><p>No products currently need attention.</p></div>{% endif %}
+    <a class="notification-footer" href="{{ url_for('main.expiring_soon') }}">Review expiry status <span>→</span></a>
+  </section>
+</div>
+<script type="application/json" id="dashboard-data">{{ {'labels': status_labels, 'values': status_values, 'months': month_labels, 'monthly': month_values}|tojson }}</script>
+{% endblock %}

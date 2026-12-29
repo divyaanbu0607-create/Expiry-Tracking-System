@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}{{ code }}{% endblock %}
+{% block content %}
+<section class="panel error-page"><div class="error-code">{{ code }}</div><h1>That didn’t go as planned.</h1><p>{{ message }}</p><div class="form-actions"><a class="button button-outline" href="{{ url_for('main.dashboard') if current_user else url_for('main.home') }}">Go to {% if current_user %}dashboard{% else %}home{% endif %}</a></div></section>
+{% endblock %}

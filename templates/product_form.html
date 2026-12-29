@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ page_title }}{% endblock %}
+{% block breadcrumb %}<a href="{{ url_for('products.list_products') }}">Products</a> <span>/</span> {{ page_title }}{% endblock %}
+{% block content %}
+<div class="page-heading"><span class="eyebrow">INVENTORY DETAILS</span><h1>{{ page_title }}</h1><p>Keep batch details accurate so reminders and reports stay useful.</p></div>
+<form method="post" class="panel product-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <div class="form-section-title"><span>01</span><div><h2>Product information</h2><p>Identify what you’re tracking.</p></div></div>
+  <div class="product-form-grid">
+    <label class="span-two">Product name <span class="required">*</span><input name="name" required maxlength="120" value="{{ request.form.get('name', product.name) }}" placeholder="e.g. Organic oat milk"></label>
+    <label>Category <span class="required">*</span><input name="category" required maxlength="80" list="category-suggestions" value="{{ request.form.get('category', product.category) }}" placeholder="e.g. Beverages"><datalist id="category-suggestions"><option>Dairy</option><option>Food</option><option>Beverages</option><option>Personal care</option><option>Medicine</option><option>Household</option><option>Other</option></datalist></label>
+    <label>Brand<input name="brand" maxlength="100" value="{{ request.form.get('brand', product.brand) }}" placeholder="Brand name"></label>
+    <label>Batch number<input name="batch_number" maxlength="80" value="{{ request.form.get('batch_number', product.batch_number) }}" placeholder="Optional batch reference"></label>
+    <label>Supplier name<input name="supplier_name" maxlength="120" value="{{ request.form.get('supplier_name', product.supplier_name) }}" placeholder="Supplier or distributor"></label>
+  </div>
+  <div class="form-section-title"><span>02</span><div><h2>Dates and stock</h2><p>The entered expiry date is the source of truth for all tracking.</p></div></div>
+  <div class="product-form-grid">
+    <label>Manufacturing date <span class="required">*</span><input name="manufacturing_date" type="date" required value="{{ request.form.get('manufacturing_date', product.manufacturing_date.isoformat()) }}"></label>
+    <label>Expiry date <span class="required">*</span><input name="expiry_date" type="date" required value="{{ request.form.get('expiry_date', product.expiry_date.isoformat()) }}"></label>
+    <label>Quantity <span class="required">*</span><input name="quantity" type="number" min="1" step="1" required value="{{ request.form.get('quantity', product.quantity) }}"></label>
+    <label>Unit price <span class="required">*</span><div class="input-prefix"><span>$</span><input name="price" type="number" min="0" max="99999999.99" step="0.01" required value="{{ request.form.get('price', product.price) }}" placeholder="0.00"></div></label>
+  </div>
+  <div class="form-actions"><a class="button button-outline" href="{{ url_for('products.list_products') }}">Cancel</a><button type="submit" class="button button-primary">{{ 'Save changes' if product.id else 'Add to inventory' }} <span>→</span></button></div>
+</form>
+{% endblock %}

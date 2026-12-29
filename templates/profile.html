@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}My profile{% endblock %}
+{% block breadcrumb %}My profile{% endblock %}
+{% block content %}
+<div class="page-heading"><span class="eyebrow">YOUR ACCOUNT</span><h1>My profile</h1><p>Manage the personal details connected to your workspace.</p></div>
+<section class="panel profile-panel"><div class="profile-banner"><div class="profile-large-avatar">{{ current_user.full_name[:1]|upper }}</div><div><h2>{{ current_user.full_name }}</h2><p>Member since {{ current_user.created_at.strftime('%B %Y') }}</p></div></div><form method="post" class="profile-form"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><div class="product-form-grid"><label>Full name<input name="full_name" required maxlength="120" value="{{ request.form.get('full_name', current_user.full_name) }}"></label><label>Email address<input value="{{ current_user.email }}" disabled><small>Email cannot be changed here.</small></label><label>Phone number<input name="phone" type="tel" required maxlength="30" value="{{ request.form.get('phone', current_user.phone) }}"></label><label>Username<input value="{{ current_user.username }}" disabled></label></div><div class="form-actions"><button class="button button-primary" type="submit">Save profile <span>→</span></button></div></form></section>
+{% endblock %}

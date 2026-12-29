@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block breadcrumb %}<a href="{{ url_for('products.list_products') }}">Products</a> <span>/</span> Product details{% endblock %}
+{% block content %}
+<div class="detail-back"><a href="{{ url_for('products.list_products') }}">← Back to products</a></div>
+<div class="page-heading heading-with-action detail-heading"><div><span class="eyebrow">{{ product.category|upper }} · PRODUCT #{{ product.id }}</span><h1>{{ product.name }}</h1><p>{{ product.brand or 'Brand not specified' }}{% if product.batch_number %} <span>·</span> Batch {{ product.batch_number }}{% endif %}</p></div><div class="detail-actions"><a class="button button-outline" href="{{ url_for('products.edit_product', product_id=product.id) }}">Edit product</a><form method="post" action="{{ url_for('products.delete_product', product_id=product.id) }}" data-confirm="Remove this product from your inventory? This cannot be undone."><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="button button-danger-outline" type="submit">Delete</button></form></div></div>
+<div class="detail-status-banner status-banner-{{ status|lower|replace(' ', '-') }}"><span class="banner-symbol">{{ '✓' if status == 'Safe' else '!' if status == 'Expired' else '◷' }}</span><div><b>{{ status }}</b><p>{% if days < 0 %}This product expired {{ days|abs }} day(s) ago.{% elif days == 0 %}This product expires today.{% else %}{{ days }} day(s) remaining until expiry.{% endif %} Expiry date: {{ product.expiry_date.strftime('%B %d, %Y') }}.</p></div><a href="{{ url_for('main.predictions') }}">View risk analysis →</a></div>
+<section class="panel detail-panel"><div class="panel-heading"><div><h2>Product details</h2><p>Product and batch information</p></div></div><div class="detail-grid">
+  <div><small>Category</small><b>{{ product.category }}</b></div><div><small>Brand</small><b>{{ product.brand or 'Not provided' }}</b></div><div><small>Batch number</small><b>{{ product.batch_number or 'Not provided' }}</b></div><div><small>Supplier</small><b>{{ product.supplier_name or 'Not provided' }}</b></div>
+  <div><small>Manufacturing date</small><b>{{ product.manufacturing_date.strftime('%B %d, %Y') }}</b></div><div><small>Expiry date</small><b>{{ product.expiry_date.strftime('%B %d, %Y') }}</b></div><div><small>Quantity on hand</small><b>{{ product.quantity }} units</b></div><div><small>Unit price</small><b>${{ '%.2f'|format(product.price) }}</b></div>
+</div></section>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Smarter expiry management{% endblock %}
+{% block public_content %}
+<header class="landing-nav wrap">
+  <a class="brand dark-brand" href="{{ url_for('main.home') }}"><span class="brand-mark">E<span>·</span></span><span>Expiry<span class="brand-light">Track</span><small>SMART INVENTORY</small></span></a>
+  <nav><a href="#features">Features</a><a href="#how-it-works">How it works</a><a href="{{ url_for('main.about') }}">About</a></nav>
+  <div class="landing-actions"><a class="login-link" href="{{ url_for('auth.login') }}">Sign in</a><a class="button button-primary button-small" href="{{ url_for('auth.register') }}">Create account <span>→</span></a></div>
+</header>
+<main>
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="eyebrow-pulse"></span> INVENTORY CLARITY, POWERED BY DATA</div>
+      <h1>Know what’s fresh.<br><span>Before it isn’t.</span></h1>
+      <p class="hero-lede">A calmer, smarter way to track product shelf life. Keep every batch in view, catch expiry risks early, and make decisions with confidence.</p>
+      <div class="hero-buttons"><a class="button button-primary" href="{{ url_for('auth.register') }}">Get started for free <span>→</span></a><a class="button button-outline" href="#how-it-works">See how it works <span>↓</span></a></div>
+      <div class="hero-proof"><span class="proof-check">✓</span> Private inventory <i></i><span class="proof-check">✓</span> Clear expiry alerts <i></i><span class="proof-check">✓</span> Data-aware insights</div>
+    </div>
+    <div class="hero-art">
+      <div class="hero-glow"></div>
+      <div class="mock-window">
+        <div class="mock-top"><span class="mock-dots"><i></i><i></i><i></i></span><span>Inventory overview</span><span class="mock-menu">···</span></div>
+        <div class="mock-body">
+          <div class="mock-greeting">Good morning <span>✦</span><small>Here’s your inventory at a glance.</small></div>
+          <div class="mock-stats"><div><span>Tracked items</span><b>128</b><small>Across 8 categories</small></div><div><span>Needs attention</span><b class="orange-text">09</b><small>In the next 30 days</small></div></div>
+          <div class="mock-list-head"><b>Priority batches</b><span>View all →</span></div>
+          <div class="mock-row"><span class="mock-product-icon mint">◈</span><span><b>Almond Oat Milk</b><small>Pantry · Batch A-208</small></span><span class="mock-tag tag-orange">8 days</span></div>
+          <div class="mock-row"><span class="mock-product-icon lilac">✿</span><span><b>Daily Face Moisturizer</b><small>Personal care · Batch M-14</small></span><span class="mock-tag tag-purple">16 days</span></div>
+          <div class="mock-row"><span class="mock-product-icon blue">◌</span><span><b>Cold Brew Concentrate</b><small>Beverages · Batch C-81</small></span><span class="mock-tag tag-green">Safe</span></div>
+        </div>
+      </div>
+      <div class="floating-note"><span>✳</span><div><b>A little heads-up</b><small>3 products need a closer look</small></div><span class="note-count">3</span></div>
+      <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+    </div>
+  </section>
+  <section class="trust-strip"><div class="wrap trust-inner"><span>MADE FOR PEOPLE WHO MANAGE STOCK</span><b>Small retailers</b><i></i><b>Pantry managers</b><i></i><b>Wellness teams</b><i></i><b>Anyone who stocks smart</b></div></section>
+  <section class="section wrap" id="features">
+    <div class="section-heading"><span class="eyebrow">LESS GUESSWORK, MORE GOOD DECISIONS</span><h2>Everything in its right place.</h2><p>From the first batch entry to the monthly report, keep the full picture close.</p></div>
+    <div class="feature-grid">
+      <article class="feature-card"><div class="feature-icon icon-purple">◷</div><h3>Expiry, at a glance</h3><p>See what’s safe, approaching expiry, or past its date with status labels that are easy to act on.</p><a href="{{ url_for('auth.register') }}">Track a batch <span>→</span></a></article>
+      <article class="feature-card"><div class="feature-icon icon-teal">⌁</div><h3>Useful risk insights</h3><p>Review transparent, inventory-based risk estimates. Your recorded expiry date always stays the source of truth.</p><a href="{{ url_for('main.about') }}">How insights work <span>→</span></a></article>
+      <article class="feature-card"><div class="feature-icon icon-orange">▥</div><h3>Reports that add up</h3><p>Understand expiry by category or month, then export a CSV or Excel report when you need one.</p><a href="{{ url_for('auth.register') }}">Explore reporting <span>→</span></a></article>
+    </div>
+  </section>
+  <section class="how-section" id="how-it-works"><div class="wrap how-layout"><div><span class="eyebrow">A SIMPLE DAILY ROUTINE</span><h2>From first entry<br>to peace of mind.</h2><p>Set up your inventory once, then let clear, date-based tracking do the keeping-up.</p><a class="button button-primary" href="{{ url_for('auth.register') }}">Start tracking <span>→</span></a></div><div class="steps"><article><span>01</span><div><h3>Add product details</h3><p>Record the batch, quantity, supplier, manufacturing date, and actual expiry date.</p></div></article><article><span>02</span><div><h3>See what needs attention</h3><p>Your dashboard calculates remaining shelf life and surfaces items inside your warning window.</p></div></article><article><span>03</span><div><h3>Plan with confidence</h3><p>Review reports and risk explanations based on your inventory—without invented expiry dates.</p></div></article></div></div></section>
+  <section class="closing-cta wrap"><div><span class="eyebrow">A FRESH START FOR YOUR INVENTORY</span><h2>Make the next expiry<br>one you see coming.</h2><p>Create your private workspace in a couple of minutes.</p><a class="button button-primary" href="{{ url_for('auth.register') }}">Get started <span>→</span></a></div><div class="cta-mark">E<span>·</span></div></section>
+</main>
+<footer class="landing-footer"><div class="wrap footer-inner"><a class="brand dark-brand" href="{{ url_for('main.home') }}"><span class="brand-mark">E<span>·</span></span><span>Expiry<span class="brand-light">Track</span><small>SMART INVENTORY</small></span></a><span>Built to help good products get used in time.</span><div><a href="{{ url_for('main.about') }}">About</a><a href="{{ url_for('main.contact') }}">Contact</a><a href="{{ url_for('auth.login') }}">Sign in</a></div></div></footer>
+{% endblock %}

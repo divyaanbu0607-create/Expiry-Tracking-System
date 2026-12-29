@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ page_title }}{% endblock %}
+{% block public_content %}
+<main class="auth-page">
+  <a class="auth-back" href="{{ url_for('main.home') }}">← <span>Back to home</span></a>
+  <div class="auth-brand"><a class="brand dark-brand" href="{{ url_for('main.home') }}"><span class="brand-mark">E<span>·</span></span><span>Expiry<span class="brand-light">Track</span><small>SMART INVENTORY</small></span></a></div>
+  <section class="auth-card">
+    <div class="auth-card-head"><span class="eyebrow">{% if mode == 'register' %}YOUR WORKSPACE STARTS HERE{% elif mode == 'login' %}WELCOME BACK{% else %}ACCOUNT SECURITY{% endif %}</span><h1>{{ page_title }}</h1><p>{% if mode == 'register' %}Create a private space for your inventory.{% elif mode == 'login' %}Sign in to pick up where you left off.{% elif mode == 'forgot' %}Enter your account email to create a secure, time-limited reset link.{% else %}Choose a new password for your account.{% endif %}</p></div>
+    <form method="post" class="form-stack">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      {% if mode == 'register' %}
+      <label>Full name<input name="full_name" required maxlength="120" autocomplete="name" value="{{ request.form.get('full_name', '') }}" placeholder="e.g. Alex Morgan"></label>
+      <div class="form-row"><label>Email address<input name="email" type="email" required maxlength="254" autocomplete="email" value="{{ request.form.get('email', '') }}" placeholder="you@example.com"></label><label>Phone number<input name="phone" type="tel" required maxlength="30" autocomplete="tel" value="{{ request.form.get('phone', '') }}" placeholder="+1 555 0100"></label></div>
+      <label>Username<input name="username" required minlength="3" maxlength="40" autocomplete="username" value="{{ request.form.get('username', '') }}" placeholder="Choose a username"></label>
+      <div class="form-row"><label>Password<input name="password" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters"></label><label>Confirm password<input name="confirm_password" type="password" required minlength="8" autocomplete="new-password" placeholder="Repeat password"></label></div>
+      {% elif mode == 'login' %}
+      <label>Email or username<input name="identity" required autocomplete="username" value="{{ request.form.get('identity', '') }}" placeholder="you@example.com"></label>
+      <label>Password<input name="password" type="password" required autocomplete="current-password" placeholder="Your password"></label>
+      <div class="form-inline-end"><a href="{{ url_for('auth.forgot_password') }}">Forgot password?</a></div>
+      {% elif mode == 'forgot' %}
+      <label>Account email<input name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com"></label>
+      {% else %}
+      <label>New password<input name="password" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters"></label>
+      <label>Confirm new password<input name="confirm_password" type="password" required minlength="8" autocomplete="new-password" placeholder="Repeat new password"></label>
+      {% endif %}
+      <button class="button button-primary button-full" type="submit">{% if mode == 'register' %}Create account{% elif mode == 'login' %}Sign in{% elif mode == 'forgot' %}Create reset link{% else %}Update password{% endif %}<span>→</span></button>
+    </form>
+    {% if reset_link %}<div class="reset-demo"><b>Local demo reset link</b><a href="{{ reset_link }}">Continue to password reset →</a><small>In a deployed system, deliver this link through a verified email provider.</small></div>{% endif %}
+    <div class="auth-switch">{% if mode == 'register' %}Already have an account? <a href="{{ url_for('auth.login') }}">Sign in</a>{% elif mode == 'login' %}New to ExpiryTrack? <a href="{{ url_for('auth.register') }}">Create an account</a>{% else %}<a href="{{ url_for('auth.login') }}">Return to sign in</a>{% endif %}</div>
+  </section>
+  <p class="auth-footnote">Your inventory is private to your account. Passwords are securely hashed.</p>
+</main>
+{% endblock %}

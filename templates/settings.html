@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Settings{% endblock %}
+{% block breadcrumb %}Settings{% endblock %}
+{% block content %}
+<div class="page-heading"><span class="eyebrow">MAKE IT YOURS</span><h1>Settings</h1><p>Choose when an expiry date should start showing up on your radar.</p></div>
+<section class="panel settings-panel"><div class="settings-intro"><span class="settings-icon">◷</span><div><h2>Expiry warning period</h2><p>Products appear in “Expiring soon” when their recorded expiry date is within this many days. The default is 30 days.</p></div></div><form method="post" class="settings-form"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><label for="warning_days">Warn me this many days before expiry</label><div class="settings-input-line"><input id="warning_days" name="warning_days" type="number" min="1" max="365" required value="{{ current_user.warning_days }}"><span>days</span><button class="button button-primary" type="submit">Save setting</button></div><small>Choose between 1 and 365 days. Changes update your dashboard, reminders, risk assessment, and reports immediately.</small></form></section>
+<section class="panel settings-panel security-panel"><div class="settings-intro"><span class="settings-icon icon-purple">♙</span><div><h2>Account security</h2><p>Your password is stored as a secure one-way hash. Use the password reset flow if you need to change it.</p><a class="text-link" href="{{ url_for('auth.forgot_password') }}">Open password reset →</a></div></div></section>
+{% endblock %}
